@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáo trình: JavaScript Cầm Tay Chỉ Việc</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Mermaid JS (Phiên bản ổn định) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
+    <script>
+        // Cấu hình vẽ biểu đồ to, rõ
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: { useMaxWidth: false, htmlLabels: true },
+            themeVariables: { fontSize: '20px', fontFamily: 'Segoe UI' }
+        });
+    </script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9ecef;
+            color: #212529;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1100px;
+            background: white;
+            padding: 40px;
+            margin: 30px auto;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+        
+        /* Typography */
+        h1 { color: #d32f2f; text-align: center; font-weight: 800; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 1px; }
+        h2 { 
+            background: #1976d2; 
+            color: white; 
+            padding: 15px; 
+            border-radius: 5px; 
+            margin-top: 50px; 
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        h2 i { margin-right: 15px; }
+        h3 { color: #1565c0; margin-top: 30px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+        /* Code Blocks */
+        pre {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 1.1rem; /* Chữ to hơn cho dễ đọc */
+            border-left: 5px solid #ff9800;
+            overflow-x: auto;
+        }
+        .keyword { color: #c678dd; font-weight: bold; } 
+        .string { color: #98c379; } 
+        .comment { color: #a0a1a7; font-style: italic; } 
+        .function { color: #61afef; } 
+        .variable { color: #e06c75; } 
+        .number { color: #d19a66; }
+
+        /* Flowchart Box */
+        .flow-wrapper {
+            background: #fff;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            overflow-x: auto; /* Cho phép cuộn ngang nếu hình quá to */
+        }
+        
+        /* Computer Thinking Box */
+        .computer-think {
+            background-color: #e3f2fd;
+            border: 1px dashed #2196f3;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        .computer-think::before {
+            content: "🤖 Máy tính nghĩ: ";
+            font-weight: bold;
+            font-style: normal;
+            color: #1565c0;
+        }
+
+        /* Analogy Box */
+        .analogy {
+            background-color: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: #d32f2f;
+            color: white;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1><i class="fas fa-code"></i> Hướng dẫn JavaScript Chi Tiết</h1>
+    
+    <div class="alert alert-warning fs-5">
+        <strong>Lưu ý quan trọng:</strong> Code JS phải được viết trong file <code>main.js</code> và file này phải được nhúng vào HTML bằng thẻ:
+        <br><code>&lt;script src="main.js"&gt;&lt;/script&gt;</code> đặt sát thẻ đóng <code>&lt;/body&gt;</code>.
+    </div>
+
+    <!-- PHẦN 1: DATABASE -->
+    <section>
+        <h2><i class="fas fa-database"></i> 1. Tạo Kho Hàng (Database)</h2>
+        
+        <div class="analogy">
+            <strong>Ví dụ:</strong> Trước khi mở quán phở, bạn phải có Menu. Trong lập trình, Menu chính là Mảng (Array) chứa các Món ăn (Object).
+        </div>
+
+        <p>Copy đoạn này vào đầu file <code>main.js</code>:</p>
+        <pre><code><span class="keyword">const</span> <span class="variable">products</span> = [
+    {
+        id: <span class="number">1</span>, 
+        name: <span class="string">"Camera Lens"</span>, 
+        price: <span class="number">500000</span>, 
+        image: <span class="string">"https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400"</span>
+    },
+    {
+        id: <span class="number">2</span>, 
+        name: <span class="string">"Máy tính Casio"</span>, 
+        price: <span class="number">350000</span>, 
+        image: <span class="string">"https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=400"</span>
+    },
+    {
+        id: <span class="number">3</span>, 
+        name: <span class="string">"Laptop Work"</span>, 
+        price: <span class="number">12500000</span>, 
+        image: <span class="string">"https://images.unsplash.com/photo-1512499617640-c2f999098c01?w=400"</span>
+    }
+];</code></pre>
+    </section>
+
+    <!-- PHẦN 2: HIỂN THỊ -->
+    <section>
+        <h2><i class="fas fa-desktop"></i> 2. Hiển thị Sản phẩm (Render)</h2>
+        <p>Mục tiêu: Biến dữ liệu thô ở trên thành thẻ HTML đẹp mắt.</p>
+
+        <h3>Bước 1: Chuẩn bị chỗ chứa (HTML)</h3>
+        <p>Vào file <code>products.html</code>, tìm chỗ hiển thị danh sách sản phẩm, xóa hết các sản phẩm mẫu đi, chỉ để lại thẻ bao ngoài và đặt ID cho nó:</p>
+        <pre><code>&lt;div class="row" id="<span class="string">product-list</span>"&gt;
+    &lt;!-- JS sẽ điền sản phẩm vào đây --&gt;
+&lt;/div&gt;</code></pre>
+
+        <h3>Bước 2: Viết Logic (JS)</h3>
+        <div class="flow-wrapper">
+            <div class="mermaid">
+            flowchart TD
+                A([Bắt đầu Render]) --> B[Tìm thẻ div có id='product-list']
+                B --> C{Có tìm thấy không?}
+                C -- Không (Đang ở trang khác) --> Z([Dừng lại])
+                C -- Có --> D[Lấy sản phẩm số 1]
+                D --> E[Tạo thẻ HTML cho SP 1]
+                E --> F[Lấy sản phẩm số 2]
+                F --> G[Tạo thẻ HTML cho SP 2]
+                G --> H[...]
+                H --> I[Nhét tất cả vào thẻ div]
+            </div>
+        </div>
+
+        <div class="computer-think">
+            "Tôi sẽ tạo ra một hàm tên là <code>renderProducts</code>. Khi chạy hàm này, tôi sẽ lấy từng sản phẩm, bọc nó trong thẻ div, img, h5... rồi dán vào trang web."
+        </div>
+
+        <pre><code><span class="keyword">function</span> <span class="function">renderProducts</span>() {
+    <span class="comment">// 1. Tìm thẻ chứa</span>
+    <span class="keyword">let</span> container = document.getElementById(<span class="string">"product-list"</span>);
+    
+    <span class="comment">// Nếu không tìm thấy (ví dụ đang ở trang login) thì thôi</span>
+    <span class="keyword">if</span> (!container) <span class="keyword">return</span>;
+
+    <span class="comment">// 2. Xóa nội dung cũ (nếu có)</span>
+    container.innerHTML = <span class="string">""</span>;
+
+    <span class="comment">// 3. Lặp qua từng sản phẩm</span>
+    products.forEach(<span class="variable">product</span> => {
+        <span class="comment">// Tạo HTML. Lưu ý cái nút BUTTON có onclick="addToCart(ID)"</span>
+        <span class="keyword">let</span> html = `
+            &lt;div class="col-md-3 mb-4"&gt;
+                &lt;div class="card"&gt;
+                    &lt;img src="${product.image}" class="card-img-top"&gt;
+                    &lt;div class="card-body text-center"&gt;
+                        &lt;h5&gt;${product.name}&lt;/h5&gt;
+                        &lt;p&gt;${product.price.toLocaleString()}đ&lt;/p&gt;
+                        &lt;button class="btn btn-success" onclick="addToCart(${product.id})"&gt;
+                            Thêm vào giỏ
+                        &lt;/button&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        `;
+        
+        <span class="comment">// 4. Cộng dồn vào container</span>
+        container.innerHTML += html;
+    });
+}
+
+<span class="comment">// Gọi hàm chạy ngay lập tức</span>
+renderProducts();</code></pre>
+    </section>
+
+    <!-- PHẦN 3: GIỎ HÀNG -->
+    <section>
+        <h2><i class="fas fa-cart-plus"></i> 3. Logic Thêm vào Giỏ hàng</h2>
+        <div class="analogy">
+            <strong>Ví dụ:</strong> Giỏ hàng là một tờ giấy ghi nhớ. 
+            <br>- Nếu khách mua món mới -> Ghi tên món và số lượng 1.
+            <br>- Nếu khách mua món đã có trong giấy -> Sửa số 1 thành số 2.
+            <br>- Để không quên khi đi ngủ (tắt máy) -> Cất tờ giấy vào két sắt (LocalStorage).
+        </div>
+
+        <h3>Quy trình xử lý:</h3>
+        <div class="flow-wrapper">
+            <div class="mermaid">
+            flowchart TD
+                Click([User bấm nút Thêm]) --> GetID[Lấy ID sản phẩm]
+                GetID --> Check[Kiểm tra trong Giỏ đã có ID này chưa?]
+                Check -- Chưa có --> New[Thêm dòng mới: ID đó, SL = 1]
+                Check -- Có rồi --> Update[Tìm dòng đó -> Tăng SL lên +1]
+                New --> Save[Lưu vào LocalStorage]
+                Update --> Save
+                Save --> Alert([Báo thành công])
+            </div>
+        </div>
+
+        <pre><code><span class="comment">// 1. Lấy giỏ hàng từ kho (nếu chưa có thì tạo mảng rỗng)</span>
+<span class="keyword">let</span> cart = JSON.parse(localStorage.getItem(<span class="string">"cart"</span>)) || [];
+
+<span class="keyword">function</span> <span class="function">addToCart</span>(id) {
+    <span class="comment">// 2. Kiểm tra xem đã có chưa</span>
+    <span class="keyword">let</span> item = cart.find(<span class="variable">i</span> => i.id === id);
+
+    <span class="keyword">if</span> (item) {
+        item.quantity++; <span class="comment">// Có rồi thì tăng số lượng</span>
+    } <span class="keyword">else</span> {
+        cart.push({ id: id, quantity: 1 }); <span class="comment">// Chưa có thì thêm mới</span>
+    }
+
+    <span class="comment">// 3. Lưu lại vào LocalStorage</span>
+    localStorage.setItem(<span class="string">"cart"</span>, JSON.stringify(cart));
+    
+    alert(<span class="string">"Đã thêm vào giỏ hàng!"</span>);
+}</code></pre>
+    </section>
+
+    <!-- PHẦN 4: HIỂN THỊ GIỎ HÀNG -->
+    <section>
+        <h2><i class="fas fa-table"></i> 4. Hiển thị Trang Giỏ hàng</h2>
+        <p>Đây là phần khó nhất. Tại sao? Vì trong giỏ hàng chúng ta chỉ lưu <code>id</code> (ví dụ: 1) và <code>quantity</code> (ví dụ: 2). Chúng ta KHÔNG lưu tên và giá.</p>
+        <p>-> Khi hiển thị, ta phải dùng <code>id</code> để tra ngược lại bảng <code>products</code> để lấy Tên và Giá.</p>
+
+        <div class="computer-think">
+            "Tôi cầm ID số 1. Tôi chạy sang kho Product, tìm xem đứa nào có ID là 1. À, là cái Camera, giá 500k. Vậy tổng tiền dòng này là 500k * số lượng."
+        </div>
+
+        <h3>Bước 1: Sửa HTML (cart.html)</h3>
+        <p>Đặt ID cho 2 chỗ quan trọng:</p>
+        <pre><code>&lt;tbody id="<span class="string">cart-body</span>"&gt; &lt;!-- Chỗ điền các dòng sp --&gt; &lt;/tbody&gt;
+&lt;h4 id="<span class="string">total-price</span>"&gt;Tổng cộng: 0đ&lt;/h4&gt; &lt;!-- Chỗ điền tổng tiền --&gt;</code></pre>
+
+        <h3>Bước 2: Viết JS</h3>
+        <pre><code><span class="keyword">function</span> <span class="function">renderCart</span>() {
+    <span class="keyword">let</span> tbody = document.getElementById(<span class="string">"cart-body"</span>);
+    <span class="keyword">let</span> totalSpan = document.getElementById(<span class="string">"total-price"</span>);
+
+    <span class="keyword">if</span> (!tbody) <span class="keyword">return</span>; <span class="comment">// Không phải trang cart thì thoát</span>
+
+    tbody.innerHTML = <span class="string">""</span>;
+    <span class="keyword">let</span> sum = 0;
+
+    cart.forEach((<span class="variable">item</span>, <span class="variable">index</span>) => {
+        <span class="comment">// Tìm thông tin chi tiết từ kho products</span>
+        <span class="keyword">let</span> info = products.find(<span class="variable">p</span> => p.id === item.id);
+        
+        <span class="keyword">if</span> (info) {
+            <span class="comment">// Tính thành tiền</span>
+            <span class="keyword">let</span> money = info.price * item.quantity;
+            sum += money;
+
+            <span class="comment">// Tạo dòng HTML</span>
+            tbody.innerHTML += `
+                &lt;tr&gt;
+                    &lt;td&gt;${info.name}&lt;/td&gt;
+                    &lt;td&gt;${info.price.toLocaleString()}đ&lt;/td&gt;
+                    &lt;td&gt;
+                        &lt;input type="number" value="${item.quantity}" 
+                               onchange="updateCart(${index}, this.value)"
+                               style="width: 60px"&gt;
+                    &lt;/td&gt;
+                    &lt;td&gt;${money.toLocaleString()}đ&lt;/td&gt;
+                    &lt;td&gt;
+                        &lt;button onclick="removeCart(${index})" class="btn btn-danger btn-sm"&gt;Xóa&lt;/button&gt;
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            `;
+        }
+    });
+
+    <span class="comment">// Hiển thị tổng tiền</span>
+    totalSpan.innerText = `Tổng cộng: ${sum.toLocaleString()}đ`;
+}
+
+<span class="comment">// Hàm xóa</span>
+<span class="keyword">function</span> <span class="function">removeCart</span>(index) {
+    cart.splice(index, 1);
+    localStorage.setItem(<span class="string">"cart"</span>, JSON.stringify(cart));
+    renderCart();
+}
+
+<span class="comment">// Hàm sửa số lượng</span>
+<span class="keyword">function</span> <span class="function">updateCart</span>(index, qty) {
+    cart[index].quantity = parseInt(qty);
+    localStorage.setItem(<span class="string">"cart"</span>, JSON.stringify(cart));
+    renderCart();
+}
+
+renderCart();</code></pre>
+    </section>
+
+    <!-- PHẦN 5: ĐĂNG NHẬP -->
+    <section>
+        <h2><i class="fas fa-user-lock"></i> 5. Đăng ký & Đăng nhập</h2>
+        
+        <h3>Logic Đăng ký (Register)</h3>
+        <p>Lấy thông tin từ Input -> Lưu vào mảng <code>users</code> trong LocalStorage.</p>
+        <pre><code><span class="keyword">function</span> <span class="function">register</span>() {
+    <span class="comment">// Lưu ý: Phải đặt id="email" và id="pass" cho thẻ input bên file register.html</span>
+    <span class="keyword">let</span> email = document.getElementById(<span class="string">"email"</span>).value;
+    <span class="keyword">let</span> pass = document.getElementById(<span class="string">"pass"</span>).value;
+
+    <span class="keyword">let</span> users = JSON.parse(localStorage.getItem(<span class="string">"users"</span>)) || [];
+    
+    users.push({ email: email, pass: pass });
+    localStorage.setItem(<span class="string">"users"</span>, JSON.stringify(users));
+    
+    alert(<span class="string">"Đăng ký thành công! Hãy đăng nhập."</span>);
+    window.location.href = <span class="string">"login.html"</span>;
+}</code></pre>
+
+        <h3>Logic Đăng nhập (Login)</h3>
+        <div class="flow-wrapper">
+            <div class="mermaid">
+            flowchart TD
+                Start([User nhập Email/Pass]) --> GetList[Lấy danh sách User từ kho]
+                GetList --> Find[Tìm xem có ai khớp Email và Pass không?]
+                Find -- Có --> LoginOK[Đăng nhập thành công]
+                Find -- Không --> LoginFail[Báo lỗi sai mật khẩu]
+            </div>
+        </div>
+
+        <pre><code><span class="keyword">function</span> <span class="function">login</span>() {
+    <span class="keyword">let</span> email = document.getElementById(<span class="string">"email"</span>).value;
+    <span class="keyword">let</span> pass = document.getElementById(<span class="string">"pass"</span>).value;
+    
+    <span class="keyword">let</span> users = JSON.parse(localStorage.getItem(<span class="string">"users"</span>)) || [];
+
+    <span class="comment">// Tìm người dùng</span>
+    <span class="keyword">let</span> user = users.find(<span class="variable">u</span> => u.email === email && u.pass === pass);
+
+    <span class="keyword">if</span> (user) {
+        alert(<span class="string">"Xin chào "</span> + email);
+        <span class="comment">// Lưu lại là đã đăng nhập</span>
+        localStorage.setItem(<span class="string">"currentUser"</span>, JSON.stringify(user));
+        window.location.href = <span class="string">"index.html"</span>;
+    } <span class="keyword">else</span> {
+        alert(<span class="string">"Sai tài khoản hoặc mật khẩu!"</span>);
+    }
+}</code></pre>
+    </section>
+
+</div>
+
+</body>
+</html>
