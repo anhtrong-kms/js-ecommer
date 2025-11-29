@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Giáo trình: JavaScript Cầm Tay Chỉ Việc</title>
-    <!-- Bootstrap CSS -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Mermaid JS (Phiên bản ổn định) -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/10.6.1/mermaid.min.js"></script>
     <script>
         // Cấu hình vẽ biểu đồ to, rõ
@@ -128,7 +125,6 @@
         <br><code>&lt;script src="main.js"&gt;&lt;/script&gt;</code> đặt sát thẻ đóng <code>&lt;/body&gt;</code>.
     </div>
 
-    <!-- PHẦN 1: DATABASE -->
     <section>
         <h2><i class="fas fa-database"></i> 1. Tạo Kho Hàng (Database)</h2>
         
@@ -159,7 +155,6 @@
 ];</code></pre>
     </section>
 
-    <!-- PHẦN 2: HIỂN THỊ -->
     <section>
         <h2><i class="fas fa-desktop"></i> 2. Hiển thị Sản phẩm (Render)</h2>
         <p>Mục tiêu: Biến dữ liệu thô ở trên thành thẻ HTML đẹp mắt.</p>
@@ -227,7 +222,6 @@
 renderProducts();</code></pre>
     </section>
 
-    <!-- PHẦN 3: GIỎ HÀNG -->
     <section>
         <h2><i class="fas fa-cart-plus"></i> 3. Logic Thêm vào Giỏ hàng</h2>
         <div class="analogy">
@@ -264,14 +258,23 @@ renderProducts();</code></pre>
         cart.push({ id: id, quantity: 1 }); <span class="comment">// Chưa có thì thêm mới</span>
     }
 
-    <span class="comment">// 3. Lưu lại vào LocalStorage</span>
+    <span class="comment">// 3. Lưu lại vào LocalStorage (Lưu ý: phải dùng chữ thường 'cart')</span>
     localStorage.setItem(<span class="string">"cart"</span>, JSON.stringify(cart));
     
     alert(<span class="string">"Đã thêm vào giỏ hàng!"</span>);
 }</code></pre>
+
+        <div class="alert alert-danger mt-3">
+            <strong><i class="fas fa-exclamation-triangle"></i> Cảnh báo lỗi kinh điển:</strong> 
+            <br>
+            Trong <code>localStorage</code>, chữ hoa và chữ thường là khác nhau!
+            <br>
+            Ví dụ: <code>localStorage.getItem("cart")</code> khác hoàn toàn với <code>getItem("Cart")</code>.
+            <br>
+            👉 <strong>Lời khuyên:</strong> Hãy thống nhất dùng toàn bộ chữ thường cho tên kho (key) là <code>"cart"</code>.
+        </div>
     </section>
 
-    <!-- PHẦN 4: HIỂN THỊ GIỎ HÀNG -->
     <section>
         <h2><i class="fas fa-table"></i> 4. Hiển thị Trang Giỏ hàng</h2>
         <p>Đây là phần khó nhất. Tại sao? Vì trong giỏ hàng chúng ta chỉ lưu <code>id</code> (ví dụ: 1) và <code>quantity</code> (ví dụ: 2). Chúng ta KHÔNG lưu tên và giá.</p>
@@ -284,7 +287,7 @@ renderProducts();</code></pre>
         <h3>Bước 1: Sửa HTML (cart.html)</h3>
         <p>Đặt ID cho 2 chỗ quan trọng:</p>
         <pre><code>&lt;tbody id="<span class="string">cart-body</span>"&gt; &lt;!-- Chỗ điền các dòng sp --&gt; &lt;/tbody&gt;
-&lt;h4 id="<span class="string">total-price</span>"&gt;Tổng cộng: 0đ&lt;/h4&gt; &lt;!-- Chỗ điền tổng tiền --&gt;</code></pre>
+&lt;span id="<span class="string">total-price</span>"&gt;Tổng cộng: 0đ&lt;/span&gt; &lt;!-- Chỗ điền tổng tiền --&gt;</code></pre>
 
         <h3>Bước 2: Viết JS</h3>
         <pre><code><span class="keyword">function</span> <span class="function">renderCart</span>() {
@@ -345,10 +348,33 @@ renderProducts();</code></pre>
 renderCart();</code></pre>
     </section>
 
-    <!-- PHẦN 5: ĐĂNG NHẬP -->
     <section>
         <h2><i class="fas fa-user-lock"></i> 5. Đăng ký & Đăng nhập</h2>
         
+        <div class="alert alert-info">
+            <strong><i class="fas fa-wrench"></i> QUAN TRỌNG: Sửa file HTML trước!</strong>
+            <br>Mặc định nút bấm trong Form sẽ tải lại trang. Bạn phải thêm <code>type="button"</code> và sự kiện <code>onclick</code> để chạy JS.
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <p><strong>Trong file register.html:</strong></p>
+                <pre><code>&lt;button <span class="keyword">type="button"</span> 
+        <span class="function">onclick="register()"</span> 
+        class="btn btn-primary..."&gt;
+    Đăng ký ngay
+&lt;/button&gt;</code></pre>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Trong file login.html:</strong></p>
+                <pre><code>&lt;button <span class="keyword">type="button"</span> 
+        <span class="function">onclick="login()"</span> 
+        class="btn btn-primary..."&gt;
+    Đăng nhập
+&lt;/button&gt;</code></pre>
+            </div>
+        </div>
+
         <h3>Logic Đăng ký (Register)</h3>
         <p>Lấy thông tin từ Input -> Lưu vào mảng <code>users</code> trong LocalStorage.</p>
         <pre><code><span class="keyword">function</span> <span class="function">register</span>() {
@@ -378,6 +404,7 @@ renderCart();</code></pre>
 
         <pre><code><span class="keyword">function</span> <span class="function">login</span>() {
     <span class="keyword">let</span> email = document.getElementById(<span class="string">"email"</span>).value;
+    <span class="comment">// LƯU Ý: Trong login.html, id="pass" phải nằm ở ô INPUT mật khẩu, không phải ở checkbox</span>
     <span class="keyword">let</span> pass = document.getElementById(<span class="string">"pass"</span>).value;
     
     <span class="keyword">let</span> users = JSON.parse(localStorage.getItem(<span class="string">"users"</span>)) || [];
@@ -394,6 +421,51 @@ renderCart();</code></pre>
         alert(<span class="string">"Sai tài khoản hoặc mật khẩu!"</span>);
     }
 }</code></pre>
+    </section>
+
+    <section>
+        <h2><i class="fas fa-id-card"></i> 6. Hiển thị "Xin chào..." & Đăng xuất</h2>
+        <p>Sau khi đăng nhập thành công, ta cần đổi nút "Đăng nhập" thành tên người dùng và cho phép họ đăng xuất.</p>
+
+        <h3>Bước 1: Đặt ID cho nút Đăng nhập (HTML)</h3>
+        <p>Mở file <code>index.html</code> (và các file khác có menu như products.html, cart.html), tìm thẻ <code>&lt;a&gt;</code> của nút Đăng nhập và thêm ID:</p>
+        <pre><code>&lt;li class="nav-item"&gt;
+    &lt;!-- Thêm id="login-btn" vào đây --&gt;
+    &lt;a <span class="keyword">id="login-btn"</span> class="nav-link btn btn-outline-light..." href="login.html"&gt;Đăng nhập&lt;/a&gt;
+&lt;/li&gt;</code></pre>
+
+        <h3>Bước 2: Viết hàm kiểm tra (JS)</h3>
+        <div class="computer-think">
+            "Mỗi khi tải trang, tôi sẽ kiểm tra xem trong túi (localStorage) có thẻ căn cước (currentUser) không. Nếu có, tôi sẽ sửa nút Đăng nhập thành tên họ."
+        </div>
+
+        <pre><code><span class="keyword">function</span> <span class="function">checkLogin</span>() {
+    <span class="keyword">let</span> currentUser = localStorage.getItem(<span class="string">"currentUser"</span>);
+
+    <span class="keyword">if</span> (currentUser) {
+        <span class="keyword">let</span> user = JSON.parse(currentUser);
+        <span class="keyword">let</span> loginBtn = document.getElementById(<span class="string">"login-btn"</span>);
+
+        <span class="keyword">if</span> (loginBtn) {
+            <span class="comment">// 1. Thay đổi nội dung</span>
+            loginBtn.innerText = <span class="string">"Xin chào "</span> + user.email;
+            
+            <span class="comment">// 2. Không cho chuyển trang login nữa</span>
+            loginBtn.href = <span class="string">"#"</span>; 
+
+            <span class="comment">// 3. Bấm vào thì hỏi Đăng xuất</span>
+            loginBtn.onclick = <span class="keyword">function</span>() {
+                <span class="keyword">if</span>(confirm(<span class="string">"Bạn có muốn đăng xuất không?"</span>)) {
+                    localStorage.removeItem(<span class="string">"currentUser"</span>); <span class="comment">// Xóa user khỏi bộ nhớ</span>
+                    location.reload(); <span class="comment">// Tải lại trang</span>
+                }
+            };
+        }
+    }
+}
+
+<span class="comment">// Gọi hàm này ngay khi file JS chạy (đặt ở cuối file main.js)</span>
+checkLogin();</code></pre>
     </section>
 
 </div>
